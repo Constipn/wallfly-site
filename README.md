@@ -18,8 +18,9 @@ Upload `index.html`, `styles.css`, `script.js` and the `assets` folder to any st
 
 ## Enable downloads and GitHub links
 
-At the top of `script.js` there are two settings:
+At the top of `script.js` there are three settings:
 
+- `DOWNLOAD_URL_WINDOWS`: public HTTPS URL of the Windows installer (`Wallfly-Setup.exe` from the rolling GitHub release `windows-latest`; every Windows release re-uploads the installer there with `gh release upload windows-latest Wallfly-Setup.exe --clobber`, so this URL never needs to change). Shows the “Download for Windows” buttons.
 - `DOWNLOAD_URL`: your public HTTPS release URL or a relative path such as `downloads/Wallfly-AI.dmg`. For a relative download, upload the DMG at that path too. Until configured, the hero and the download section show “Mac download coming soon”. Test the release link before publishing. Browsers may ignore the download attribute for external URLs.
 - `GITHUB_URL`: your public repository URL. Until configured, all GitHub links (navigation, hero, download section, footer) stay hidden. If `GITHUB_URL` is set but `DOWNLOAD_URL` is not, the GitHub button becomes the main button.
 
@@ -43,7 +44,7 @@ The following section groups included capabilities into Core notetaker (audio ca
 
 Meeting files are stored locally. Fully local processing requires OpenWhispr (installed separately) and a local OpenAI-compatible enhancement model; initial setup and model downloads require connectivity. Cloud transcription supports OpenAI or Deepgram. Summaries support OpenAI, Anthropic or other OpenAI-compatible APIs, including local models. Choosing a cloud provider sends relevant audio or text to that provider. The landing page itself makes no external requests.
 
-Product copy is platform-neutral because Windows is planned. Availability notes and the platform FAQ reflect the current Mac release (Apple Silicon, macOS 26 or later). Add Windows download options when available.
+Wallfly is available for Mac (Apple Silicon, macOS 26 or later) and Windows; both download buttons and the platform FAQ reflect this. The Windows minimum requirements are not stated on the page.
 
 ## Icons
 

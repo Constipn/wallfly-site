@@ -1,5 +1,6 @@
 /* Set these when ready. While a value is empty, its links stay hidden. */
 const DOWNLOAD_URL = 'https://github.com/Constipn/wallflyAI/releases/latest/download/Wallfly.dmg'; // Public HTTPS release URL or a relative DMG path.
+const DOWNLOAD_URL_WINDOWS = 'https://github.com/Constipn/wallflyAI/releases/download/windows-latest/Wallfly-Setup.exe'; // Public HTTPS release URL for the Windows installer.
 const GITHUB_URL = 'https://github.com/Constipn/wallflyAI';   // Public repository URL, e.g. https://github.com/<user>/wallfly
 
 (() => {
@@ -241,12 +242,17 @@ const GITHUB_URL = 'https://github.com/Constipn/wallflyAI';   // Public reposito
     if (download) link.href = download;
     link.hidden = !download;
   });
-  document.querySelectorAll('.js-coming-soon').forEach(note => { note.hidden = Boolean(download); });
+  const downloadWindows = safeUrl(DOWNLOAD_URL_WINDOWS, 'DOWNLOAD_URL_WINDOWS');
+  document.querySelectorAll('.js-download-windows').forEach(link => {
+    if (downloadWindows) link.href = downloadWindows;
+    link.hidden = !downloadWindows;
+  });
+  document.querySelectorAll('.js-coming-soon').forEach(note => { note.hidden = Boolean(download || downloadWindows); });
   document.querySelectorAll('.js-github').forEach(link => {
     if (github) link.href = github;
     link.hidden = !github;
     // Without a download yet, GitHub becomes the main action.
-    if (!download) link.classList.remove('button-secondary');
+    if (!download && !downloadWindows) link.classList.remove('button-secondary');
   });
   // Install steps live in the GitHub README (#download); shown next to every download button.
   document.querySelectorAll('.js-install-note').forEach(note => { note.hidden = !(download && github); });
